@@ -1,4 +1,4 @@
-# Tasks: 工业产品表面缺陷检测 Demo
+# Tasks: 饼干表面瑕疵检测 Demo
 
 ## MVP Critical Path
 
@@ -17,7 +17,7 @@
 - [ ] 11. 实现 OK / NG 判定。
 - [ ] 12. UI 接入 DefectDetector 并显示 Result / Defect Count。
 - [ ] 13. 增加 Threshold / MinDefectArea 参数读取。
-- [ ] 14. 使用 OK / NG / 小噪点样本手动验收。
+- [ ] 14. 使用饼干 OK / NG / 小噪点样本手动验收。
 - [ ] 15. Build 并确认 Visual Studio 可运行。
 
 ## Implementation Tasks
@@ -36,9 +36,9 @@
   - UI 只服务展示和操作，不追求复杂美化。
 
 - [ ] 4. 实现图片选择和原图显示
-  - 支持 JPG、JPEG、PNG、BMP。
+  - 支持 JPG、JPEG、PNG、BMP 饼干图片。
   - 选择后保存当前图片路径。
-  - 在 PictureBox 中显示产品图片。
+  - 在 PictureBox 中显示饼干图片。
 
 - [ ] 5. 创建 `Vision/DetectionParameters.cs`
   - 包含 `Threshold`。
@@ -65,10 +65,10 @@
   - 使用 ContourArea 计算面积。
   - 忽略面积小于 MinDefectArea 的区域。
 
-- [ ] 10. 实现缺陷可视化
-  - 对保留缺陷计算 BoundingRect。
+- [ ] 10. 实现瑕疵可视化
+  - 对保留瑕疵计算 BoundingRect。
   - 在结果图片上绘制矩形框。
-  - 确保用户可以直观看到检测位置。
+  - 确保用户可以直观看到饼干表面瑕疵位置。
 
 - [ ] 11. 实现 OK / NG 判定
   - DefectCount == 0 时返回 OK。
@@ -83,7 +83,7 @@
 - [ ] 13. 准备测试样本目录
   - 创建 `Samples/ok/`。
   - 创建 `Samples/ng/`。
-  - 放入少量能稳定展示 OK / NG 的样本图片。
+  - 放入少量能稳定展示 OK / NG 的饼干样本图片。
 
 - [ ] 14. 编写 README
   - 说明项目是什么。
@@ -93,8 +93,8 @@
   - 简述 Gray → Gaussian Blur → Threshold → Contour Detection → Area Filter → Defect Visualization。
 
 - [ ] 15. Build + 手动验收
-  - 验收正常产品图片输出 OK。
-  - 验收缺陷图片输出 NG 并框选缺陷。
+  - 验收正常饼干图片输出 OK。
+  - 验收饼干瑕疵图片输出 NG 并框选瑕疵。
   - 验收小噪点被 MinDefectArea 过滤。
   - 验收参数调整后重新检测使用最新参数。
   - 验收未选择图片不会崩溃。
@@ -107,4 +107,4 @@
 - 优化 UI 视觉细节。
 - 增加 README 截图。
 - 增加更细的参数说明。
-- 增加更多缺陷类型说明。
+- 增加更多饼干瑕疵类型说明。

@@ -1,12 +1,12 @@
-# Spec: 工业产品表面缺陷检测
+# Spec: 饼干表面瑕疵检测
 
 ## ADDED Requirements
 
 ### Requirement: 图片选择与显示
 
-系统 SHALL 允许用户从本地选择产品图片，并在界面中显示所选图片。
+系统 SHALL 允许用户从本地选择饼干图片，并在界面中显示所选图片。
 
-#### Scenario: 用户选择支持的图片格式
+#### Scenario: 用户选择支持的饼干图片格式
 
 - GIVEN 用户打开 WinForms 应用
 - WHEN 用户点击“选择图片”并选择 JPG、JPEG、PNG 或 BMP 图片
@@ -45,7 +45,7 @@
 
 ### Requirement: 图像预处理
 
-系统 SHALL 对输入图片执行基础预处理，以支持深色缺陷区域检测。
+系统 SHALL 对输入饼干图片执行基础预处理，以支持深色瑕疵区域检测。
 
 #### Scenario: 开始检测
 
@@ -59,12 +59,12 @@
 
 系统 SHALL 基于二值化结果查找候选轮廓，并使用面积阈值过滤小噪点。
 
-#### Scenario: 检测明显黑点或污渍
+#### Scenario: 检测明显黑点、烤焦斑或污渍
 
-- GIVEN 图片中存在明显黑点或污渍类深色区域
+- GIVEN 饼干图片中存在明显黑点、烤焦斑或污渍类深色区域
 - WHEN 系统执行轮廓检测
 - AND 候选区域面积大于或等于 MinDefectArea
-- THEN 系统 SHALL 将该区域计为潜在缺陷
+- THEN 系统 SHALL 将该区域计为潜在瑕疵
 
 #### Scenario: 过滤小噪点
 
@@ -75,29 +75,29 @@
 
 ### Requirement: 缺陷可视化
 
-系统 SHALL 在结果图片中标记检测到的缺陷区域。
+系统 SHALL 在结果图片中标记检测到的饼干表面瑕疵区域。
 
 #### Scenario: 缺陷被检测到
 
-- GIVEN 系统检测到一个或多个缺陷区域
+- GIVEN 系统检测到一个或多个瑕疵区域
 - WHEN 系统生成检测结果
-- THEN 系统 SHALL 在结果图片中用矩形框标记每个缺陷区域
+- THEN 系统 SHALL 在结果图片中用矩形框标记每个瑕疵区域
 - AND 用户 SHALL 能直观看到算法检测位置
 
 ### Requirement: OK / NG 判定
 
 系统 SHALL 根据缺陷数量输出 OK / NG 判定。
 
-#### Scenario: 正常产品
+#### Scenario: 正常饼干
 
-- GIVEN 输入图片无明显黑点或污渍
+- GIVEN 输入饼干图片无明显黑点、烤焦斑或污渍
 - WHEN 系统完成检测
 - THEN 系统 SHALL 显示 Result = OK
 - AND 系统 SHALL 显示 Defect Count = 0
 
 #### Scenario: 存在缺陷
 
-- GIVEN 输入图片包含明显黑点或污渍
+- GIVEN 输入饼干图片包含明显黑点、烤焦斑或污渍
 - WHEN 系统完成检测
 - THEN 系统 SHALL 显示 Result = NG
 - AND 系统 SHALL 显示 Defect Count > 0

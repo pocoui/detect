@@ -1,6 +1,6 @@
-# 工业产品表面缺陷检测 Demo
+# 饼干表面瑕疵检测 Demo
 
-这是一个用于工业软件 / 机器视觉岗位面试展示的最小 Demo。项目目标不是生产级检测系统，而是用 C# WinForms 和 OpenCvSharp 跑通基础机器视觉链路。
+这是一个用于工业软件 / 机器视觉岗位面试展示的最小 Demo。项目以饼干外观检测为业务场景，目标不是生产级食品质检系统，而是用 C# WinForms 和 OpenCvSharp 跑通基础机器视觉链路。
 
 ## 技术栈
 
@@ -17,7 +17,7 @@
 - 原始图片 / 检测结果显示
 - Threshold 参数调整
 - Min Defect Area 参数调整
-- 黑点 / 污渍类深色缺陷检测
+- 饼干表面黑点 / 烤焦斑 / 污渍类深色瑕疵检测
 - 缺陷矩形框标记
 - 缺陷数量统计
 - OK / NG 判定
@@ -32,6 +32,12 @@
 4. Run `IndustrialDefectDetection`。
 5. 点击“选择图片”，可使用 `IndustrialDefectDetection/Samples/ok` 或 `IndustrialDefectDetection/Samples/ng` 中的样本图片。
 6. 点击“开始检测”查看结果。
+
+推荐先测试这张饼干瑕疵样本：
+
+```text
+IndustrialDefectDetection/Samples/ng/ng_biscuit_burn_spot_01.png
+```
 
 ### 方式二：命令行运行
 
@@ -79,7 +85,7 @@ Defect Visualization
 OK / NG
 ```
 
-第一版只检测明显黑点 / 污渍类深色区域。若 `DefectCount == 0`，结果为 OK；若 `DefectCount > 0`，结果为 NG。
+第一版只检测饼干表面明显黑点 / 烤焦斑 / 污渍类深色瑕疵。若 `DefectCount == 0`，结果为 OK；若 `DefectCount > 0`，结果为 NG。
 
 ## 项目结构
 
@@ -97,4 +103,4 @@ IndustrialDefectDetection/
     └── ng/
 ```
 
-UI 负责交互和结果展示，`Vision` 模块负责 OpenCvSharp 检测逻辑。
+UI 负责交互和结果展示，`Vision` 模块负责 OpenCvSharp 检测逻辑。当前算法适合演示明显深色瑕疵检测，不覆盖缺角、裂纹、尺寸测量、颜色均匀度等更复杂的食品质检能力。
