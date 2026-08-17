@@ -1,0 +1,9 @@
+.dotnet/
+.dotnet_home/
+dotnet-install.ps1
+
+bin/
+obj/
+*.user
+
+TestResults/

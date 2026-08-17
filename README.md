@@ -1,0 +1,72 @@
+# 工业产品表面缺陷检测 Demo
+
+这是一个用于工业软件 / 机器视觉岗位面试展示的最小 Demo。项目目标不是生产级检测系统，而是用 C# WinForms 和 OpenCvSharp 跑通基础机器视觉链路。
+
+## 技术栈
+
+- C#
+- .NET
+- WinForms
+- OpenCvSharp
+- Visual Studio
+- NuGet
+
+## 功能
+
+- 本地图片导入
+- 原始图片 / 检测结果显示
+- Threshold 参数调整
+- Min Defect Area 参数调整
+- 黑点 / 污渍类深色缺陷检测
+- 缺陷矩形框标记
+- 缺陷数量统计
+- OK / NG 判定
+
+## 如何运行
+
+1. 使用 Visual Studio 打开 `IndustrialDefectDetection.sln`。
+2. Restore NuGet Packages。
+3. Build Solution。
+4. Run `IndustrialDefectDetection`。
+5. 点击“选择图片”，可使用 `IndustrialDefectDetection/Samples/ok` 或 `IndustrialDefectDetection/Samples/ng` 中的样本图片。
+6. 点击“开始检测”查看结果。
+
+## 算法流程
+
+```text
+Image
+↓
+Gray
+↓
+Gaussian Blur
+↓
+Threshold
+↓
+Contour Detection
+↓
+Area Filter
+↓
+Defect Visualization
+↓
+OK / NG
+```
+
+第一版只检测明显黑点 / 污渍类深色区域。若 `DefectCount == 0`，结果为 OK；若 `DefectCount > 0`，结果为 NG。
+
+## 项目结构
+
+```text
+IndustrialDefectDetection/
+├── MainForm.cs
+├── MainForm.Designer.cs
+├── Program.cs
+├── Vision/
+│   ├── DefectDetector.cs
+│   ├── DetectionParameters.cs
+│   └── DetectionResult.cs
+└── Samples/
+    ├── ok/
+    └── ng/
+```
+
+UI 负责交互和结果展示，`Vision` 模块负责 OpenCvSharp 检测逻辑。
