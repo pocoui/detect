@@ -9,6 +9,7 @@ context:
   project_goal:
     - 使用本地饼干图片作为输入，跑通工业机器视觉基础链路。
     - 检测饼干表面明显黑点 / 烤焦斑 / 污渍等深色瑕疵区域。
+    - 检测饼干外形明显缺角，并输出 OK / NG。
     - 输出缺陷数量，并根据缺陷数量给出 OK / NG 判定。
   tech_stack:
     - C#
@@ -27,6 +28,7 @@ context:
     - 显示原始图片和检测后的结果图片。
     - 支持 Threshold 与 MinDefectArea 两个可调参数。
     - 使用灰度化、高斯滤波、二值化、轮廓检测、面积过滤和矩形框标记。
+    - 使用饼干主体轮廓完整性判断明显缺角。
     - 根据 DefectCount == 0 判定 OK，否则判定 NG。
   non_goals:
     - 不做深度学习、YOLO、CNN、模型训练、ONNX、TensorRT。
@@ -37,6 +39,7 @@ context:
   acceptance_criteria:
     - 正常饼干图片应显示 Result = OK 且 Defect Count = 0。
     - 含明显黑点 / 烤焦斑 / 污渍的饼干图片应显示 Result = NG 且 Defect Count > 0，并框选瑕疵区域。
+    - 含明显缺角的饼干图片应显示 Result = NG 且 Defect Count > 0，并框选外形异常区域。
     - 小噪点面积小于 MinDefectArea 时不应被认为是真实瑕疵。
     - 调整 Threshold 或 MinDefectArea 后重新检测应使用最新参数。
     - 未选择图片直接检测时程序不崩溃，并给出明确提示。

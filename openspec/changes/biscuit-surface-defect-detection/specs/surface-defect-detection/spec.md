@@ -84,20 +84,44 @@
 - THEN 系统 SHALL 在结果图片中用矩形框标记每个瑕疵区域
 - AND 用户 SHALL 能直观看到算法检测位置
 
+### Requirement: 缺角检测
+
+系统 SHALL 能识别饼干外形上明显缺失一块的缺角异常。
+
+#### Scenario: 正常圆形饼干不应判定缺角
+
+- GIVEN 输入饼干主体外形完整
+- WHEN 系统执行缺角检测
+- THEN 系统 SHALL 不将完整外形计为缺角瑕疵
+
+#### Scenario: 饼干存在明显缺角
+
+- GIVEN 输入饼干外形存在明显缺失区域
+- WHEN 系统执行缺角检测
+- THEN 系统 SHALL 将该外形异常计为瑕疵
+- AND 系统 SHALL 在结果图片中框选外形异常区域
+
 ### Requirement: OK / NG 判定
 
 系统 SHALL 根据缺陷数量输出 OK / NG 判定。
 
 #### Scenario: 正常饼干
 
-- GIVEN 输入饼干图片无明显黑点、烤焦斑或污渍
+- GIVEN 输入饼干图片无明显黑点、烤焦斑、污渍或缺角
 - WHEN 系统完成检测
 - THEN 系统 SHALL 显示 Result = OK
 - AND 系统 SHALL 显示 Defect Count = 0
 
-#### Scenario: 存在缺陷
+#### Scenario: 存在深色瑕疵
 
 - GIVEN 输入饼干图片包含明显黑点、烤焦斑或污渍
+- WHEN 系统完成检测
+- THEN 系统 SHALL 显示 Result = NG
+- AND 系统 SHALL 显示 Defect Count > 0
+
+#### Scenario: 存在缺角
+
+- GIVEN 输入饼干图片包含明显缺角
 - WHEN 系统完成检测
 - THEN 系统 SHALL 显示 Result = NG
 - AND 系统 SHALL 显示 Defect Count > 0

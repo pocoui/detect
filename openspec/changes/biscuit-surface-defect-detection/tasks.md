@@ -13,12 +13,13 @@
 - [ ] 7. 创建 DefectDetector。
 - [ ] 8. 实现灰度化、高斯滤波、二值化预处理。
 - [ ] 9. 实现轮廓检测与面积过滤。
-- [ ] 10. 实现缺陷矩形框绘制。
-- [ ] 11. 实现 OK / NG 判定。
-- [ ] 12. UI 接入 DefectDetector 并显示 Result / Defect Count。
-- [ ] 13. 增加 Threshold / MinDefectArea 参数读取。
-- [ ] 14. 使用饼干 OK / NG / 小噪点样本手动验收。
-- [ ] 15. Build 并确认 Visual Studio 可运行。
+- [ ] 10. 实现缺角检测。
+- [ ] 11. 实现缺陷矩形框绘制。
+- [ ] 12. 实现 OK / NG 判定。
+- [ ] 13. UI 接入 DefectDetector 并显示 Result / Defect Count。
+- [ ] 14. 增加 Threshold / MinDefectArea 参数读取。
+- [ ] 15. 使用饼干 OK / NG / 小噪点 / 缺角样本手动验收。
+- [ ] 16. Build 并确认 Visual Studio 可运行。
 
 ## Implementation Tasks
 
@@ -70,31 +71,39 @@
   - 在结果图片上绘制矩形框。
   - 确保用户可以直观看到饼干表面瑕疵位置。
 
-- [ ] 11. 实现 OK / NG 判定
+- [ ] 11. 实现缺角检测
+  - 分割饼干主体轮廓。
+  - 获取最大外轮廓。
+  - 使用外接圆估算完整饼干面积。
+  - 使用主体轮廓面积 / 外接圆面积比例判断明显缺角。
+  - 缺角时在结果图上框选饼干主体异常区域。
+
+- [ ] 12. 实现 OK / NG 判定
   - DefectCount == 0 时返回 OK。
   - DefectCount > 0 时返回 NG。
   - UI 显示 Result 与 Defect Count。
 
-- [ ] 12. 实现必要异常处理
+- [ ] 13. 实现必要异常处理
   - 未选择图片时提示用户。
   - 图片读取失败时提示用户。
   - 参数非法时阻止检测并提示。
 
-- [ ] 13. 准备测试样本目录
+- [ ] 14. 准备测试样本目录
   - 创建 `Samples/ok/`。
   - 创建 `Samples/ng/`。
-  - 放入少量能稳定展示 OK / NG 的饼干样本图片。
+  - 放入少量能稳定展示 OK / NG / 缺角 NG 的饼干样本图片。
 
-- [ ] 14. 编写 README
+- [ ] 15. 编写 README
   - 说明项目是什么。
   - 说明技术栈。
   - 说明功能。
   - 说明 Visual Studio 打开 Solution、Restore NuGet Packages、Build、Run。
   - 简述 Gray → Gaussian Blur → Threshold → Contour Detection → Area Filter → Defect Visualization。
 
-- [ ] 15. Build + 手动验收
+- [ ] 16. Build + 手动验收
   - 验收正常饼干图片输出 OK。
   - 验收饼干瑕疵图片输出 NG 并框选瑕疵。
+  - 验收缺角饼干图片输出 NG 并框选外形异常区域。
   - 验收小噪点被 MinDefectArea 过滤。
   - 验收参数调整后重新检测使用最新参数。
   - 验收未选择图片不会崩溃。

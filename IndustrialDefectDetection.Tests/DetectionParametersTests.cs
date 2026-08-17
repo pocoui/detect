@@ -10,7 +10,7 @@ public class DetectionParametersTests
         var parameters = DetectionParameters.Default;
 
         Assert.Equal(80, parameters.Threshold);
-        Assert.Equal(30, parameters.MinDefectArea);
+        Assert.Equal(120, parameters.MinDefectArea);
     }
 
     [Fact]

@@ -56,7 +56,7 @@ MainForm 不应承载大量 OpenCvSharp 处理逻辑。
 DetectionResult Detect(Mat image, DetectionParameters parameters);
 ```
 
-- 内部完成预处理、瑕疵检测、绘制和结果生成。
+- 内部完成预处理、深色瑕疵检测、缺角检测、绘制和结果生成。
 
 ## Vision Pipeline
 
@@ -90,6 +90,34 @@ OK / NG
 - Bounding Rectangle 用于瑕疵结果可视化。
 - DefectCount == 0 判定 OK，否则判定 NG。
 
+## Missing Corner Detection
+
+缺角检测使用一条独立的轻量形状检测逻辑，不替代现有深色瑕疵检测：
+
+```text
+Image
+↓
+Gray
+↓
+Threshold for biscuit body
+↓
+Find largest contour
+↓
+Minimum enclosing circle
+↓
+Contour area / circle area ratio
+↓
+Ratio too low => Missing Corner
+```
+
+策略：
+
+- 将饼干主体从浅色背景中分割出来。
+- 取最大外轮廓作为饼干主体。
+- 用最小外接圆估计完整圆形饼干面积。
+- 当主体轮廓面积相对外接圆面积明显偏低时，认为存在明显缺角。
+- 缺角第一版只检测“明显缺失一块”的外形异常，不做细小边缘破损分析。
+
 ## Resource Management
 
 OpenCvSharp 的 Mat 等对象涉及非托管资源。实现阶段应使用清晰的 using / Dispose 管理临时 Mat 生命周期，但不引入复杂资源管理框架。
@@ -107,7 +135,7 @@ OpenCvSharp 的 Mat 等对象涉及非托管资源。实现阶段应使用清晰
 以下内容不进入第一版设计：
 
 - 多算法策略切换。
-- 饼干缺角、裂纹、尺寸测量、颜色均匀度分析。
+- 裂纹、尺寸测量、颜色均匀度分析。
 - 相机采集接口。
 - 数据持久化。
 - 复杂日志、全局异常框架或依赖注入容器。

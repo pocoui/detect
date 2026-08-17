@@ -119,7 +119,7 @@ partial class MainForm
         numericMinArea.Name = "numericMinArea";
         numericMinArea.Size = new Size(90, 27);
         numericMinArea.TabIndex = 6;
-        numericMinArea.Value = 30;
+        numericMinArea.Value = 120;
         // 
         // labelResult
         // 
@@ -182,7 +182,7 @@ partial class MainForm
         MinimumSize = new Size(760, 520);
         Name = "MainForm";
         StartPosition = FormStartPosition.CenterScreen;
-        Text = "Industrial Defect Detection";
+        Text = "Biscuit Surface Defect Detection";
         ((System.ComponentModel.ISupportInitialize)pictureBoxProduct).EndInit();
         ((System.ComponentModel.ISupportInitialize)numericThreshold).EndInit();
         ((System.ComponentModel.ISupportInitialize)numericMinArea).EndInit();
