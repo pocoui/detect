@@ -18,6 +18,7 @@ public sealed class DetectionResult : IDisposable
 
     public Mat ResultImage { get; }
 
+    // 检测层返回结构化结果，由 UI 决定如何显示，不直接依赖 WinForms 控件。
     public static DetectionResult From(Mat resultImage, IReadOnlyList<Rect> defects)
     {
         return new DetectionResult(resultImage, defects);

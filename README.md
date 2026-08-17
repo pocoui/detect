@@ -24,12 +24,40 @@
 
 ## 如何运行
 
+### 方式一：Visual Studio 运行
+
 1. 使用 Visual Studio 打开 `IndustrialDefectDetection.sln`。
 2. Restore NuGet Packages。
 3. Build Solution。
 4. Run `IndustrialDefectDetection`。
 5. 点击“选择图片”，可使用 `IndustrialDefectDetection/Samples/ok` 或 `IndustrialDefectDetection/Samples/ng` 中的样本图片。
 6. 点击“开始检测”查看结果。
+
+### 方式二：命令行运行
+
+如果当前机器没有系统级 .NET SDK，可以使用项目本地的 `.dotnet` SDK：
+
+```powershell
+cd D:\expore
+$env:DOTNET_CLI_HOME="D:\expore\.dotnet_home"
+D:\expore\.dotnet\dotnet.exe run --project D:\expore\IndustrialDefectDetection\IndustrialDefectDetection.csproj
+```
+
+构建项目：
+
+```powershell
+cd D:\expore
+$env:DOTNET_CLI_HOME="D:\expore\.dotnet_home"
+D:\expore\.dotnet\dotnet.exe build D:\expore\IndustrialDefectDetection.sln
+```
+
+运行测试：
+
+```powershell
+cd D:\expore
+$env:DOTNET_CLI_HOME="D:\expore\.dotnet_home"
+D:\expore\.dotnet\dotnet.exe test D:\expore\IndustrialDefectDetection.sln
+```
 
 ## 算法流程
 

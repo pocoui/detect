@@ -5,6 +5,7 @@ namespace IndustrialDefectDetection;
 
 public partial class MainForm : Form
 {
+    // UI 只持有检测器入口，不在按钮事件里直接堆积 OpenCV 算法细节。
     private readonly DefectDetector detector = new();
     private string? currentImagePath;
 
@@ -40,6 +41,7 @@ public partial class MainForm : Form
             return;
         }
 
+        // 每次检测都从界面读取最新参数，避免算法继续使用旧值或写死值。
         var parameters = new DetectionParameters
         {
             Threshold = (int)numericThreshold.Value,
@@ -54,6 +56,7 @@ public partial class MainForm : Form
 
         try
         {
+            // MainForm 负责图片读取和结果展示，真正的视觉处理交给 DefectDetector。
             using var image = Cv2.ImRead(currentImagePath, ImreadModes.Color);
             if (image.Empty())
             {
@@ -82,6 +85,7 @@ public partial class MainForm : Form
 
     private void ShowImage(Image image)
     {
+        // 替换 PictureBox 图片时释放旧图，避免多次检测后占用过多 GDI 资源。
         var previous = pictureBoxProduct.Image;
         pictureBoxProduct.Image = image;
         previous?.Dispose();
@@ -89,6 +93,7 @@ public partial class MainForm : Form
 
     private static Bitmap ConvertMatToBitmap(Mat image)
     {
+        // 通过内存编码把 OpenCvSharp.Mat 转成 WinForms 可显示的 Bitmap。
         Cv2.ImEncode(".bmp", image, out var buffer);
         using var stream = new MemoryStream(buffer);
         using var bitmap = new Bitmap(stream);
