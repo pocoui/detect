@@ -1,0 +1,48 @@
+project:
+  name: industrial-defect-detection-demo
+  language: zh-CN
+  goal: >
+    开发一个用于工业软件 / 机器视觉岗位面试展示的工业产品表面缺陷检测 Demo，
+    在半天左右完成可运行、可展示、可解释的最小 PoC。
+
+context:
+  project_goal:
+    - 使用本地图片作为输入，跑通工业机器视觉基础链路。
+    - 检测产品表面明显黑点 / 污渍等深色缺陷区域。
+    - 输出缺陷数量，并根据缺陷数量给出 OK / NG 判定。
+  tech_stack:
+    - C#
+    - .NET
+    - WinForms
+    - OpenCvSharp
+    - Visual Studio
+    - NuGet
+  architecture_constraints:
+    - MainForm 负责图片选择、参数输入、结果展示和用户提示。
+    - Vision 模块负责图像预处理、缺陷检测、面积过滤、缺陷绘制和结果生成。
+    - UI 不直接堆积大量 OpenCvSharp 调用；视觉算法不操作 WinForms 控件。
+    - 检测参数集中在 DetectionParameters，检测结果集中在 DetectionResult。
+  scope:
+    - 本地选择 JPG、JPEG、PNG、BMP 等常见图片。
+    - 显示原始图片和检测后的结果图片。
+    - 支持 Threshold 与 MinDefectArea 两个可调参数。
+    - 使用灰度化、高斯滤波、二值化、轮廓检测、面积过滤和矩形框标记。
+    - 根据 DefectCount == 0 判定 OK，否则判定 NG。
+  non_goals:
+    - 不做深度学习、YOLO、CNN、模型训练、ONNX、TensorRT。
+    - 不做 HALCON、VisionPro、工业相机 SDK、PLC、Modbus、OPC UA、设备通信。
+    - 不做数据库、用户系统、登录系统、Docker、微服务、云服务。
+    - 不做 WPF、MAUI、ASP.NET、Web 前端、React、Vue、Python、Streamlit。
+    - 不做复杂日志系统、复杂依赖注入框架、过度抽象或多项目解决方案拆分。
+  acceptance_criteria:
+    - 正常产品图片应显示 Result = OK 且 Defect Count = 0。
+    - 含明显黑点 / 污渍图片应显示 Result = NG 且 Defect Count > 0，并框选缺陷区域。
+    - 小噪点面积小于 MinDefectArea 时不应被认为是真实缺陷。
+    - 调整 Threshold 或 MinDefectArea 后重新检测应使用最新参数。
+    - 未选择图片直接检测时程序不崩溃，并给出明确提示。
+
+principles:
+  - Simple > Complete > Fancy。
+  - 优先保证 Demo 可以稳定运行。
+  - 不为未来工业相机、PLC、HALCON 等需求提前开发代码。
+  - 如果简单方案满足需求，不使用复杂方案。
